@@ -1,0 +1,51 @@
+% ============================================================
+% Shared encoding for Fickle Sentries
+% ============================================================
+
+tff(guard_type, type, guard: $tType).
+tff(statement_type, type, statement: $tType).
+tff(guard_1_decl, type, g1: guard).
+tff(guard_2_decl, type, g2: guard).
+tff(say_decl, type, say: (guard * statement) > $o).
+tff(true_statement_decl, type, true_statement: statement > $o).
+
+% The cave contains one treasure. Its rank increases with its value.
+tff(treasure_decl, type, treasure: $int).
+tff(copper_decl, type, copper: $int).
+tff(silver_decl, type, silver: $int).
+tff(gold_decl, type, gold: $int).
+tff(platinum_decl, type, platinum: $int).
+tff(diamonds_decl, type, diamonds: $int).
+tff(rubies_decl, type, rubies: $int).
+tff(treasure_ranks, axiom,
+    ((copper = 1) & (silver = 2) & (gold = 3) &
+     (platinum = 4) & (diamonds = 5) & (rubies = 6))).
+tff(possible_treasures, axiom,
+    ((treasure = copper) | (treasure = silver) | (treasure = gold) |
+     (treasure = platinum) | (treasure = diamonds) | (treasure = rubies))).
+
+% Guard 1 tells the truth above gold. Guard 2 tells the truth up to gold.
+tff(guard_1_truth_rule, axiom,
+    ! [S:statement] : (say(g1,S) => (true_statement(S) <=> $greater(treasure,gold)))).
+tff(guard_2_truth_rule, axiom,
+    ! [S:statement] : (say(g2,S) => (true_statement(S) <=> $lesseq(treasure,gold)))).
+
+% ============================================================
+% Puzzle 38 (https://dmackinnon1.github.io/fickleSentries/?id=38)
+% ============================================================
+
+tff(statement_1_decl, type, s1: statement).
+tff(statement_2_decl, type, s2: statement).
+
+% Guard 1 says the treasure is worth more than copper.
+tff(g1_say_s1, axiom, say(g1,s1)).
+tff(statement1, axiom, (true_statement(s1) <=> $greater(treasure,copper))).
+
+% Guard 2 says the cave holds diamonds or rubies.
+tff(g2_say_s2, axiom, say(g2,s2)).
+tff(statement2, axiom,
+    (true_statement(s2) <=> ((treasure = diamonds) | (treasure = rubies)))).
+
+% A low-ranked treasure would make Guard 2 truthful, contradicting his claim.
+% Among the three higher ranks, only platinum makes his claim false.
+tff(treasure_is_platinum, conjecture, treasure = platinum).

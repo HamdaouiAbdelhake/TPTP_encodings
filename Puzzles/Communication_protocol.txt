@@ -1,0 +1,61 @@
+% ============================================================
+% Shared encoding for StaticTDMA
+% One tick is one configured slot (0.1 seconds).
+% ============================================================
+
+tff(node_type, type, node: $tType).
+tff(n0_decl, type, n0: node).
+tff(n1_decl, type, n1: node).
+tff(n2_decl, type, n2: node).
+tff(n3_decl, type, n3: node).
+tff(n4_decl, type, n4: node).
+
+tff(all_nodes, axiom,
+    ! [N:node] :
+        ((N = n0) | (N = n1) | (N = n2) | (N = n3) | (N = n4))).
+
+tff(distinct_nodes, axiom,
+    ((n0 != n1) & (n0 != n2) & (n0 != n3) & (n0 != n4) &
+     (n1 != n2) & (n1 != n3) & (n1 != n4) &
+     (n2 != n3) & (n2 != n4) & (n3 != n4))).
+
+tff(node_id_decl, type, node_id: node > $int).
+tff(configured_ids, axiom,
+    ((node_id(n0) = 0) & (node_id(n1) = 1) & (node_id(n2) = 2) &
+     (node_id(n3) = 3) & (node_id(n4) = 4))).
+
+tff(send_tick_decl, type, send_tick: (node * $int) > $int).
+tff(timer_schedule, axiom,
+    ! [N:node, K:$int] :
+        ($greatereq(K,0) =>
+            (send_tick(N,K) = $sum(node_id(N),$product(6,K))))).
+
+% Conjectures (Run separately)
+
+% Can distinct nodes ever transmit at the same tick?
+tff(distinct_nodes_never_send_together, conjecture,
+    ! [A:node, B:node, K:$int, J:$int] :
+        (((A != B) & $greatereq(K,0) & $greatereq(J,0)) =>
+            (send_tick(A,K) != send_tick(B,J)))).
+
+% Does every node get exactly its configured slot in each frame?
+% The first inequality includes the frame start. The second excludes
+% the next frame start, so a send on that boundary belongs to that frame.
+tff(send_in_assigned_slot, conjecture,
+    ! [N:node, K:$int] :
+        ($greatereq(K,0) =>
+            ($lesseq($product(6,K),send_tick(N,K)) &
+             $less(send_tick(N,K),$product(6,$sum(K,1))) &
+             ($difference(send_tick(N,K),$product(6,K)) = node_id(N))))).
+
+% Does the next send of every node occur exactly six slots later?
+tff(one_frame_between_sends, conjecture,
+    ! [N:node, K:$int] :
+        ($greatereq(K,0) =>
+            (send_tick(N,$sum(K,1)) = $sum(send_tick(N,K),6)))).
+
+% Is slot 5 idle in every frame, regardless of which firing we inspect?
+tff(last_slot_is_idle, conjecture,
+    ! [N:node, K:$int, F:$int] :
+        (($greatereq(K,0) & $greatereq(F,0)) =>
+            (send_tick(N,K) != $sum($product(6,F),5)))).

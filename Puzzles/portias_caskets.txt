@@ -1,0 +1,48 @@
+% ============================================================
+% Encoding for Portia I
+%
+% ============================================================
+tff(casket_type, type, casket: $tType).
+tff(statement_type, type, statement: $tType).
+tff(total_truth_count_type, type, total_truth_count: $int).
+
+tff(true_statement_decl, type, true_statement: statement > $o).
+tff(inscribed_decl, type, inscribed: (casket * statement) > $o).
+tff(truth_value_decl, type, truth_value: statement > $int).
+tff(portrait_in_decl, type, portrait_in: casket > $o).
+
+tff(casket_1_decl, type, c1: casket).
+tff(casket_2_decl, type, c2: casket).
+tff(casket_3_decl, type, c3: casket).
+
+tff(statement_1_decl, type, s1: statement).
+tff(statement_2_decl, type, s2: statement).
+tff(statement_3_decl, type, s3: statement).
+
+tff(s1_inscribed_on_c1, axiom, inscribed(c1,s1)).
+tff(s2_inscribed_on_c2, axiom, inscribed(c2,s2)).
+tff(s3_inscribed_on_c3, axiom, inscribed(c3,s3)).
+
+tff(truth_value_def, axiom,
+    ! [S:statement] :
+        ((true_statement(S) => (truth_value(S) = 1))
+         & (~true_statement(S) => (truth_value(S) = 0)))).
+
+tff(total_truth_count_calc, axiom,
+    total_truth_count = $sum($sum(truth_value(s1), truth_value(s2)),truth_value(s3))
+    ).
+
+tff(total_truth_count_value, axiom,
+    total_truth_count = 0 | total_truth_count = 1
+    ).
+
+tff(statement1, axiom,
+    (true_statement(s1) <=> portrait_in(c2))).
+
+tff(statement2, axiom,
+    (true_statement(s2) <=> ~portrait_in(c2))).
+
+tff(statement3, axiom,
+    (true_statement(s3) <=> ~portrait_in(c1))).
+
+tff(portrait_in_c1, conjecture, portrait_in(c3)).

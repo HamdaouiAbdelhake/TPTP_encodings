@@ -1,0 +1,174 @@
+% ============================================================
+% Shared encoding for Knights and Knaves
+% Reuse these declarations and rules for every puzzle.
+% ============================================================
+
+tff(islander_type, type, islander: $tType).
+tff(statement_type, type, statement: $tType).
+
+tff(isknave_decl, type, isknave: islander > $o).
+tff(isknight_decl, type, isknight: islander > $o).
+tff(true_statement_decl, type, true_statement: statement > $o).
+tff(say_decl, type, say: (islander * statement) > $o).
+
+% Every islander is exactly one of a knight or a knave.
+tff(either_knight_or_knave, axiom,
+    ! [I:islander] : (isknave(I) <=> ~isknight(I))).
+
+% Every statement made by a knave is false.
+tff(all_knaves_lie, axiom,
+    ! [I:islander, S:statement] :
+        ((isknave(I) & say(I,S)) => ~true_statement(S))).
+
+% Every statement made by a knight is true.
+tff(all_knights_tell_truth, axiom,
+    ! [I:islander, S:statement] :
+        ((isknight(I) & say(I,S)) => true_statement(S))).
+
+
+% ============================================================
+% Puzzle instance 1 (easy)
+% First islander: "The second islander is not my type."
+% Second islander: "The first islander is lying."
+% ============================================================
+
+tff(islander_1_decl, type, i1: islander).
+tff(islander_2_decl, type, i2: islander).
+tff(statement_1_decl, type, s1: statement).
+tff(statement_2_decl, type, s2: statement).
+
+% First islander: "The second islander is not my type."
+% If i1 is a knight, i2 is a knave.
+% If i1 is a knave, i2 is a knight.
+tff(i1_say_s1, axiom, say(i1,s1)).
+tff(statement1, axiom,
+    (true_statement(s1) <=>
+        ((isknight(i1) => isknave(i2)) &
+         (isknave(i1) => isknight(i2)))).
+
+% Second islander: "The first islander is lying."
+tff(i2_say_s2, axiom, say(i2,s2)).
+tff(statement2, axiom,
+    (true_statement(s2) <=> isknave(i1))).
+
+% Question: Is the second islander a knave?
+tff(i2_is_a_knave, conjecture, isknave(i2)).
+
+% ============================================================
+% Puzzle instance 2 (easy)
+% First islander: "The second islander is a knight or I am a knave."
+% ============================================================
+
+tff(islander_1_decl, type, i1: islander).
+tff(islander_2_decl, type, i2: islander).
+tff(statement_decl, type, s: statement).
+
+% First islander: "The second islander is a knight or I am a knave."
+tff(i1_say_s, axiom, say(i1,s)).
+tff(statement, axiom,
+    (true_statement(s) <=>
+        (isknight(i2) | isknave(i1)))).
+
+% Question: Is the second islander a knight?
+tff(i2_is_a_knave, conjecture, isknave(i1)).
+
+% ============================================================
+% Puzzle instance 3 (tricky)
+% First islander: "The second islander always lies."
+% First islander:"The third islander is not my type."
+% Second islander:"The third islander is truthful."
+% Third islander:"The First islander is a knave"
+% ============================================================
+tff(islander_1_decl, type, i1: islander).
+tff(islander_2_decl, type, i2: islander).
+tff(islander_3_decl, type, i3: islander).
+tff(statement_1_decl, type, s1: statement).
+tff(statement_2_decl, type, s2: statement).
+tff(statement_3_decl, type, s3: statement).
+tff(statement_4_decl, type, s4: statement).
+
+% First islander: "The second islander always lies."
+tff(i1_say_s1, axiom, say(i1,s1)).
+tff(statement1, axiom,
+    (true_statement(s1) <=> isknave(i2))).
+
+% First islander: "The third islander is not my type."
+% If i1 is a knight, i3 is a knave.
+% If i1 is a knave, i3 is a knight.
+tff(i1_say_s2, axiom, say(i1,s2)).
+tff(statement2, axiom,
+    (true_statement(s2) <=>
+        ((isknight(i1) => isknave(i3)) &
+         (isknave(i1) => isknight(i3))))).
+
+% Second islander:"The third islander is truthful."
+tff(i2_say_s3, axiom, say(i2,s3)).
+tff(statement3, axiom,
+    (true_statement(s3) <=> isknave(i3))).
+
+% Third islander:"The First islander is a knave"
+tff(i3_say_s4, axiom, say(i3,s4)).
+tff(statement4, axiom,
+    (true_statement(s4) <=> isknave(i1))).
+
+% Question: Is the first islander a knave? (yes)
+tff(i2_is_a_knave, conjecture, isknave(i1)).
+
+% ============================================================
+% Puzzle instance 4 (trickier)
+% Second islander: "The first islander is lying."
+% Third islander: "The second islander always lies."
+% Fourth islander: "The sixth islander is a knave."
+% Sixth islander: "The fifth islander is lying."
+% Fifth islander: "The fourth islander tells the truth."
+% Second islander: "The fifth islander is a knight or I am a knave."
+% ============================================================
+
+tff(islander_1_decl, type, i1: islander).
+tff(islander_2_decl, type, i2: islander).
+tff(islander_3_decl, type, i3: islander).
+tff(islander_4_decl, type, i4: islander).
+tff(islander_5_decl, type, i5: islander).
+tff(islander_6_decl, type, i6: islander).
+
+tff(statement_1_decl, type, s1: statement).
+tff(statement_2_decl, type, s2: statement).
+tff(statement_3_decl, type, s3: statement).
+tff(statement_4_decl, type, s4: statement).
+tff(statement_5_decl, type, s5: statement).
+tff(statement_6_decl, type, s6: statement).
+
+% Second islander: "The first islander is lying."
+tff(i2_say_s1, axiom, say(i2,s1)).
+tff(statement1, axiom,
+    (true_statement(s1) <=> isknave(i1))).
+
+% Third islander: "The second islander always lies."
+tff(i3_say_s2, axiom, say(i3,s2)).
+tff(statement2, axiom,
+    (true_statement(s2) <=> isknave(i2))).
+
+% Fourth islander: "The sixth islander is a knave."
+tff(i4_say_s3, axiom, say(i4,s3)).
+tff(statement3, axiom,
+    (true_statement(s3) <=> isknave(i6))).
+
+% Sixth islander: "The fifth islander is lying."
+tff(i6_say_s4, axiom, say(i6,s4)).
+tff(statement4, axiom,
+    (true_statement(s4) <=> isknave(i5))).
+
+% Fifth islander: "The fourth islander tells the truth."
+tff(i5_say_s5, axiom, say(i5,s5)).
+tff(statement5, axiom,
+    (true_statement(s5) <=> isknight(i4))).
+
+% Second islander: "The fifth islander is a knight or I am a knave."
+tff(i2_say_s6, axiom, say(i2,s6)).
+tff(statement6, axiom,
+    (true_statement(s6) <=> (isknight(i5) | isknave(i2)))).
+
+% Question: Is the first islander a knave? (yes)
+tff(i1_is_a_knave, conjecture, isknave(i1)).
+
+#TODO: is lying vs always lies fix
