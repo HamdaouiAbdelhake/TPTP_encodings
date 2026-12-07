@@ -1,0 +1,61 @@
+% ============================================================
+% Shared encoding for Subterranea: Day-Knights and Night-Knights
+% Reuse these declarations and rules for every puzzle.
+% ============================================================
+
+tff(knight_type, type, knight: $tType).
+
+tff(is_day_knight_decl, type, is_day_knight: knight > $o).
+tff(is_night_knight_decl, type, is_night_knight: knight > $o).
+tff(say_decl, type, say: (knight * $o) > $o).
+tff(is_day_decl, type, is_day: $o).
+tff(is_night_decl, type, is_night: $o).
+
+tff(either_day_or_night, axiom,(is_day <=> ~is_night)).
+tff(either_day_or_night_knight, axiom,
+    ! [K:knight] : (is_day_knight(K) <=> ~is_night_knight(K))).
+
+tff(day_knight_truth_rule, axiom,
+    ! [K:knight, S:$o] :
+        ((is_day_knight(K) & say(K,S)) =>
+            (S <=> is_day))).
+
+tff(night_knight_truth_rule, axiom,
+    ! [K:knight, S:$o] :
+        ((is_night_knight(K) & say(K,S)) =>
+            (S <=> is_night))).
+
+tff(knight_1_decl, type, k1: knight).
+tff(knight_2_decl, type, k2: knight).
+
+% ============================================================
+% Puzzle instance 1
+%The first inhabitant says: I am a day-knight, and it is night
+%The second inhabitant says: The other person is a day-knight, and it is day
+% ============================================================
+
+%The first inhabitant says: I am a day-knight, and it is night
+tff(k1_say_s1, axiom,
+    say(k1,(is_day_knight(k1) & is_night))).
+
+%The second inhabitant says: The other person is a day-knight, and it is day
+tff(k2_say_s2, axiom,
+    say(k2,(is_day_knight(k1) & is_day))).
+
+tff(k1_is_day_knight, conjecture, is_day_knight(k1)).
+
+% ============================================================
+% Puzzle instance 1
+%The first inhabitant says: The other person is a night-knight, and it is night
+%The second inhabitant says: The other person is a day-knight, and it is night
+% ============================================================
+
+%The first inhabitant says: The other person is a night-knight, and it is night
+tff(k1_say_s1, axiom,
+    say(k1,(is_night_knight(k2) & is_night))).
+
+%The second inhabitant says: The other person is a day-knight, and it is night
+tff(k2_say_s2, axiom,
+    say(k2,(is_day_knight(k1) & is_night))).
+
+tff(k1_is_day_knight, conjecture, is_day_knight(k1)).
