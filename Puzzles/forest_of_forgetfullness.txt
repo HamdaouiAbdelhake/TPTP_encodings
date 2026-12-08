@@ -4,13 +4,11 @@
 % ============================================================
 
 tff(animal_type, type, animal: $tType).
-tff(statement_type, type, statement: $tType).
 tff(day_type, type, day: $tType).
 
 tff(lion_decl, type, lion: animal).
 tff(unicorn_decl, type, unicorn: animal ).
-tff(true_statement_decl, type, true_statement: statement > $o).
-tff(say_decl, type, say: (animal * statement) > $o).
+tff(say_decl, type, say: (animal * $o) > $o).
 
 tff(is_monday_decl, type, is_monday : $o).
 tff(is_tuesday_decl, type, is_tuesday : $o).
@@ -33,17 +31,15 @@ tff(exactly_one_day, axiom,
      & (is_saturday => ~is_sunday))).
 
 tff(lion_truth_rule, axiom,
-    ! [S:statement] :
+    ! [S:$o] :
         ((say(lion,S)) =>
-            (~true_statement(S) <=> (is_monday | is_tuesday | is_wednesday)))).
+            (~S <=> (is_monday | is_tuesday | is_wednesday)))).
 
 tff(unicorn_truth_rule, axiom,
-    ! [S:statement] :
+    ! [S:$o] :
         ((say(unicorn,S)) =>
-            (~true_statement(S) <=> (is_thursday | is_friday | is_saturday)))).
+            (~S <=> (is_thursday | is_friday | is_saturday)))).
 
-tff(statement_1_decl, type, s1: statement).
-tff(statement_2_decl, type, s2: statement).
 
 % ============================================================
 % Puzzle instance 1
@@ -52,19 +48,17 @@ tff(statement_2_decl, type, s2: statement).
 % ============================================================
 
 %The Lion says: Today is Thursday.
-tff(lion_say_s1, axiom, say(lion,s1)).
-tff(statement1, axiom,
-    (true_statement(s1) <=>
+tff(lion_say_s1, axiom,
+    say(lion,
         (is_thursday))).
 
 
 %The Unicorn says: I told lies yesterday.
-tff(unicorn_say_s2, axiom, say(unicorn,s2)).
-tff(statement2, axiom,
-    (true_statement(s2) <=>
+tff(unicorn_say_s2, axiom,
+    say(unicorn,
         (is_friday | is_saturday | is_sunday))).
 
-tff(is_monday, conjecture, is_monday).
+tff(is_thursday, conjecture, is_thursday).
 
 % ============================================================
 % Puzzle instance 2
@@ -72,16 +66,14 @@ tff(is_monday, conjecture, is_monday).
 %The Unicorn says: Lion will tell truths tomorrow.
 % ============================================================
 %The Lion says: Today is Saturday.
-tff(lion_say_s1, axiom, say(lion,s1)).
-tff(statement1, axiom,
-    (true_statement(s1) <=>
+tff(lion_say_s1, axiom,
+    say(lion,
         (is_saturday))).
 
 
 %The Unicorn says: Lion will tell truths tomorrow.
-tff(unicorn_say_s2, axiom, say(unicorn,s2)).
-tff(statement2, axiom,
-    (true_statement(s2) <=>
+tff(unicorn_say_s2, axiom,
+    say(unicorn,
         (is_wednesday | is_thursday | is_friday | is_saturday ))).
 
-tff(is_monday, conjecture, is_monday).
+tff(is_wednesday, conjecture, is_wednesday).

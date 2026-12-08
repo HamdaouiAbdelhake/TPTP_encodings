@@ -4,13 +4,11 @@
 % ============================================================
 
 tff(islander_type, type, islander: $tType).
-tff(statement_type, type, statement: $tType).
 tff(is_diurnal_decl, type, is_diurnal: islander > $o).
 tff(is_nocturnal_decl, type, is_nocturnal: islander > $o).
 tff(is_awake_decl, type, is_awake: islander > $o).
 tff(is_asleep_decl, type, is_asleep: islander > $o).
-tff(thinks_decl, type, thinks: (islander * statement) > $o).
-tff(true_statement_decl, type, true_statement: statement > $o).
+tff(thinks_decl, type, thinks: (islander * $o) > $o).
 
 tff(either_diurnal_or_nocturnal, axiom,
     ! [I:islander] : (is_diurnal(I) <=> ~is_nocturnal(I))).
@@ -19,12 +17,12 @@ tff(either_awake_or_asleep, axiom,
 
 % A diurnal islander's thoughts are true while awake and false while asleep.
 tff(diurnal_thought_rule, axiom,
-    ! [I:islander, S:statement] :
-        ((is_diurnal(I) & thinks(I,S)) => (true_statement(S) <=> is_awake(I)))).
+    ! [I:islander, S:$o] :
+        ((is_diurnal(I) & thinks(I,S)) => (S <=> is_awake(I)))).
 % A nocturnal islander's thoughts are true while asleep and false while awake.
 tff(nocturnal_thought_rule, axiom,
-    ! [I:islander, S:statement] :
-        ((is_nocturnal(I) & thinks(I,S)) => (true_statement(S) <=> is_asleep(I)))).
+    ! [I:islander, S:$o] :
+        ((is_nocturnal(I) & thinks(I,S)) => (S <=> is_asleep(I)))).
 
 % ============================================================
 % Puzzle instance 1 - constructed example
@@ -32,26 +30,18 @@ tff(nocturnal_thought_rule, axiom,
 
 tff(islander_1_decl, type, i1: islander).
 tff(islander_2_decl, type, i2: islander).
-tff(statement_1_decl, type, s1: statement).
-tff(statement_2_decl, type, s2: statement).
-tff(statement_3_decl, type, s3: statement).
-tff(statement_4_decl, type, s4: statement).
 
 % The first islander thinks she is awake.
-tff(i1_thinks_s1, axiom, thinks(i1,s1)).
-tff(statement1, axiom, (true_statement(s1) <=> is_awake(i1))).
+tff(i1_thinks_s1, axiom, thinks(i1,is_awake(i1))).
 
 % The second islander thinks he is asleep.
-tff(i2_thinks_s2, axiom, thinks(i2,s2)).
-tff(statement2, axiom, (true_statement(s2) <=> is_asleep(i2))).
+tff(i2_thinks_s2, axiom, thinks(i2,is_asleep(i2))).
 
 % The first islander thinks the second islander is awake.
-tff(i1_thinks_s3, axiom, thinks(i1,s3)).
-tff(statement3, axiom, (true_statement(s3) <=> is_awake(i2))).
+tff(i1_thinks_s3, axiom, thinks(i1,is_awake(i2))).
 
 % The second islander thinks the first islander is diurnal.
-tff(i2_thinks_s4, axiom, thinks(i2,s4)).
-tff(statement4, axiom, (true_statement(s4) <=> is_diurnal(i1))).
+tff(i2_thinks_s4, axiom, thinks(i2,is_diurnal(i1))).
 
 % The first two thoughts force their types. The second islander's last
 % thought is true, so he is asleep. The first islander is thus mistaken

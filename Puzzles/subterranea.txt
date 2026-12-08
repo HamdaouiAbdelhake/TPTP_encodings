@@ -4,12 +4,10 @@
 % ============================================================
 
 tff(knight_type, type, knight: $tType).
-tff(statement_type, type, statement: $tType).
 
 tff(is_day_knight_decl, type, is_day_knight: knight > $o).
 tff(is_night_knight_decl, type, is_night_knight: knight > $o).
-tff(true_statement_decl, type, true_statement: statement > $o).
-tff(say_decl, type, say: (knight * statement) > $o).
+tff(say_decl, type, say: (knight * $o) > $o).
 tff(is_day_decl, type, is_day: $o).
 tff(is_night_decl, type, is_night: $o).
 
@@ -18,19 +16,17 @@ tff(either_day_or_night_knight, axiom,
     ! [K:knight] : (is_day_knight(K) <=> ~is_night_knight(K))).
 
 tff(day_knight_truth_rule, axiom,
-    ! [K:knight, S:statement] :
+    ! [K:knight, S:$o] :
         ((is_day_knight(K) & say(K,S)) =>
-            (true_statement(S) <=> is_day))).
+            (S <=> is_day))).
 
 tff(night_knight_truth_rule, axiom,
-    ! [K:knight, S:statement] :
+    ! [K:knight, S:$o] :
         ((is_night_knight(K) & say(K,S)) =>
-            (true_statement(S) <=> is_night))).
+            (S <=> is_night))).
 
 tff(knight_1_decl, type, k1: knight).
 tff(knight_2_decl, type, k2: knight).
-tff(statement_1_decl, type, s1: statement).
-tff(statement_2_decl, type, s2: statement).
 
 % ============================================================
 % Puzzle instance 1
@@ -39,35 +35,27 @@ tff(statement_2_decl, type, s2: statement).
 % ============================================================
 
 %The first inhabitant says: I am a day-knight, and it is night
-tff(k1_say_s1, axiom, say(k1,s1)).
-tff(statement1, axiom,
-    (true_statement(s1) <=>
-        (is_day_knight(k1) & is_night))).
+tff(k1_say_s1, axiom,
+    say(k1,(is_day_knight(k1) & is_night))).
 
 %The second inhabitant says: The other person is a day-knight, and it is day
-tff(k2_say_s2, axiom, say(k2,s2)).
-tff(statement2, axiom,
-    (true_statement(s2) <=>
-        (is_day_knight(k1) & is_day))).
+tff(k2_say_s2, axiom,
+    say(k2,(is_day_knight(k1) & is_day))).
 
-tff(k1_is_day_knight, conjecture, is_day_knight(k1)).
+tff(k1_is_night_knight, conjecture, is_night_knight(k1)).
 
 % ============================================================
-% Puzzle instance 1
+% Puzzle instance 2
 %The first inhabitant says: The other person is a night-knight, and it is night
 %The second inhabitant says: The other person is a day-knight, and it is night
 % ============================================================
 
 %The first inhabitant says: The other person is a night-knight, and it is night
-tff(k1_say_s1, axiom, say(k1,s1)).
-tff(statement1, axiom,
-    (true_statement(s1) <=>
-        (is_night_knight(k2) & is_night))).
+tff(k1_say_s1, axiom,
+    say(k1,(is_night_knight(k2) & is_night))).
 
 %The second inhabitant says: The other person is a day-knight, and it is night
-tff(k2_say_s2, axiom, say(k2,s2)).
-tff(statement2, axiom,
-    (true_statement(s2) <=>
-        (is_day_knight(k1) & is_night))).
+tff(k2_say_s2, axiom,
+    say(k2,(is_day_knight(k1) & is_night))).
 
-tff(k1_is_day_knight, conjecture, is_day_knight(k1)).
+tff(k1_is_night_knight, conjecture, is_night_knight(k1)).
