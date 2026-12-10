@@ -1,0 +1,58 @@
+% ============================================================
+% Shared encoding for Knights and Knaves
+% Reuse these declarations and rules for every puzzle.
+% ============================================================
+
+tff(islander_type, type, islander: $tType).
+
+tff(isknave_decl, type, isknave: islander > $o).
+tff(isknight_decl, type, isknight: islander > $o).
+tff(say_decl, type, say: (islander * $o) > $o).
+
+% Every islander is exactly one of a knight or a knave.
+tff(either_knight_or_knave, axiom,
+    ! [I:islander] : (isknave(I) <=> ~isknight(I))).
+
+% Every statement made by a knave is false.
+tff(all_knaves_lie, axiom,
+    ! [I:islander, S:$o] :
+        ((isknave(I) & say(I,S)) => ~S)).
+
+% Every statement made by a knight is true.
+tff(all_knights_tell_truth, axiom,
+    ! [I:islander, S:$o] :
+        ((isknight(I) & say(I,S)) => S)).
+
+% ============================================================
+% Puzzle instance 3 (tricky)
+% First islander: "The second islander always lies."
+% First islander:"The third islander is not my type."
+% Second islander:"The third islander is truthful."
+% Third islander:"The First islander is a knave"
+% ============================================================
+tff(islander_1_decl, type, i1: islander).
+tff(islander_2_decl, type, i2: islander).
+tff(islander_3_decl, type, i3: islander).
+
+% First islander: "The second islander always lies."
+tff(i1_say_s1, axiom,
+    say(i1,isknave(i2))).
+
+% First islander: "The third islander is not my type."
+% If i1 is a knight, i3 is a knave.
+% If i1 is a knave, i3 is a knight.
+tff(i1_say_s2, axiom,
+    say(i1,
+        ((isknight(i1) => isknave(i3)) &
+         (isknave(i1) => isknight(i3))))).
+
+% Second islander:"The third islander is truthful."
+tff(i2_say_s3, axiom,
+    say(i2,isknight(i3))).
+
+% Third islander:"The First islander is a knave"
+tff(i3_say_s4, axiom,
+    say(i3,isknave(i1))).
+
+% Question: Is the first islander a knight? (yes)
+tff(i1_is_a_knight, conjecture, isknight(i1)).

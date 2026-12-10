@@ -1,0 +1,70 @@
+% ============================================================
+% Shared encoding for Knights and Knaves
+% Reuse these declarations and rules for every puzzle.
+% ============================================================
+
+tff(islander_type, type, islander: $tType).
+
+tff(isknave_decl, type, isknave: islander > $o).
+tff(isknight_decl, type, isknight: islander > $o).
+tff(say_decl, type, say: (islander * $o) > $o).
+
+% Every islander is exactly one of a knight or a knave.
+tff(either_knight_or_knave, axiom,
+    ! [I:islander] : (isknave(I) <=> ~isknight(I))).
+
+% Every statement made by a knave is false.
+tff(all_knaves_lie, axiom,
+    ! [I:islander, S:$o] :
+        ((isknave(I) & say(I,S)) => ~S)).
+
+% Every statement made by a knight is true.
+tff(all_knights_tell_truth, axiom,
+    ! [I:islander, S:$o] :
+        ((isknight(I) & say(I,S)) => S)).
+
+% ============================================================
+% Puzzle instance 4 (trickier)
+% Second islander: "The first islander is lying."
+% Third islander: "The second islander always lies."
+% Fourth islander: "The sixth islander is a knave."
+% Sixth islander: "The fifth islander is lying."
+% Fifth islander: "The fourth islander tells the truth."
+% Second islander: "The fifth islander is a knight or I am a knave."
+% ============================================================
+
+tff(islander_1_decl, type, i1: islander).
+tff(islander_2_decl, type, i2: islander).
+tff(islander_3_decl, type, i3: islander).
+tff(islander_4_decl, type, i4: islander).
+tff(islander_5_decl, type, i5: islander).
+tff(islander_6_decl, type, i6: islander).
+
+% Second islander: "The first islander is lying."
+tff(i2_say_s1, axiom,
+    say(i2,isknave(i1))).
+
+% Third islander: "The second islander always lies."
+tff(i3_say_s2, axiom,
+    say(i3,isknave(i2))).
+
+% Fourth islander: "The sixth islander is a knave."
+tff(i4_say_s3, axiom,
+    say(i4,isknave(i6))).
+
+% Sixth islander: "The fifth islander is lying."
+tff(i6_say_s4, axiom,
+    say(i6,isknave(i5))).
+
+% Fifth islander: "The fourth islander tells the truth."
+tff(i5_say_s5, axiom,
+    say(i5,isknight(i4))).
+
+% Second islander: "The fifth islander is a knight or I am a knave."
+tff(i2_say_s6, axiom,
+    say(i2,(isknight(i5) | isknave(i2)))).
+
+% Question: Is the first islander a knave? (yes)
+tff(i1_is_a_knave, conjecture, isknave(i1)).
+
+%TODO: is lying vs always lies fix

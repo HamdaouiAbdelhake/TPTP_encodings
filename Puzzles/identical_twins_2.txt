@@ -1,0 +1,52 @@
+% ============================================================
+% Shared encoding for Identical Twins
+% Reuse these declarations and rules for every puzzle.
+% ============================================================
+
+tff(brother_type, type, brother: $tType).
+tff(name_type, type, name: $tType).
+tff(card_type, type, card: $tType).
+
+tff(say_decl, type, say: (brother * $o) > $o).
+tff(name_of_decl, type, name_of: (brother * name) > $o).
+tff(hold_decl, type, hold: (brother * card) > $o).
+
+tff(red_decl, type, red: card).
+tff(black_decl, type, black: card).
+
+tff(tweedledee_decl, type, tweedledee: name).
+tff(tweedledum_decl, type, tweedledum: name).
+
+tff(b1_decl, type, b1: brother).
+tff(b2_decl, type, b2: brother).
+
+%When we hold a red card, we will tell the truth, when we hold a black card we will lie.
+tff(red_card_tell_truth, axiom,
+    ! [B:brother, S:$o] : (say(B,S) => (hold(B,red) <=> S))).
+
+tff(either_red_or_black, axiom,
+    ! [B:brother] : (hold(B,red) <=> ~hold(B,black))).
+
+tff(either_dum_or_dee, axiom,
+    ! [B:brother] : (name_of(B,tweedledee) <=> ~name_of(B,tweedledum))).
+
+tff(brothers_have_different_names, axiom,
+    (name_of(b1,tweedledee) <=> name_of(b2,tweedledum))).
+
+% ============================================================
+% Puzzle instance 2
+%The first brother says: My name is Tweedledee, and I have a red card.
+%The second brother says: Either my name is Tweedledee, or I have a black card.
+% ============================================================
+
+% The first brother says: My name is Tweedledee, and I have a red card.
+tff(b1_say_s1, axiom,
+    say(b1,
+        (name_of(b1,tweedledee) & hold(b1, red)))).
+
+%The second brother says: Either my name is Tweedledee, or I have a black card.
+tff(b2_say_s2, axiom,
+    say(b2,
+        (name_of(b2,tweedledee) | hold(b2, black)))).
+
+tff(b1_is_tweedledum, conjecture, name_of(b1,tweedledum)).

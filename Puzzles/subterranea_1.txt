@@ -43,19 +43,3 @@ tff(k2_say_s2, axiom,
     say(k2,(is_day_knight(k1) & is_day))).
 
 tff(k1_is_night_knight, conjecture, is_night_knight(k1)).
-
-% ============================================================
-% Puzzle instance 2
-%The first inhabitant says: The other person is a night-knight, and it is night
-%The second inhabitant says: The other person is a day-knight, and it is night
-% ============================================================
-
-%The first inhabitant says: The other person is a night-knight, and it is night
-tff(k1_say_s1, axiom,
-    say(k1,(is_night_knight(k2) & is_night))).
-
-%The second inhabitant says: The other person is a day-knight, and it is night
-tff(k2_say_s2, axiom,
-    say(k2,(is_day_knight(k1) & is_night))).
-
-tff(k1_is_night_knight, conjecture, is_night_knight(k1)).

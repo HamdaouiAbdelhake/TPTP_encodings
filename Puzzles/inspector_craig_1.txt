@@ -26,22 +26,3 @@ tff(someone_involved, axiom, (guilty(a) | guilty(b) | guilty(c))).
 
 % C's guilt clears B, which in turn implicates A.
 tff(folder_1_verdict, conjecture, (guilty(a) & ~guilty(b) & guilty(c))).
-
-% ============================================================
-% Folder 2 - constructed four-suspect case
-% ============================================================
-
-tff(d_decl, type, d: suspect).
-
-% Either A or B was involved, possibly both.
-tff(a_or_b_involved, axiom, (guilty(a) | guilty(b))).
-% If A was involved, C was involved as well.
-tff(a_implicates_c, axiom, (guilty(a) => guilty(c))).
-% If B was involved, C was involved as well.
-tff(b_implicates_c, axiom, (guilty(b) => guilty(c))).
-% C and D could not both have been involved.
-tff(c_and_d_excluded, axiom, ~(guilty(c) & guilty(d))).
-
-% Either route implicates C, clearing D. A and B are each undetermined:
-% the guilty suspects could be {A,C}, {B,C}, or {A,B,C}.
-tff(folder_2_verdict, conjecture, (guilty(c) & ~guilty(d))).

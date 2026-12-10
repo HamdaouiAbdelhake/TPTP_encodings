@@ -1,0 +1,45 @@
+% ============================================================
+% Shared encoding for Tiger or Treasure?
+% Reuse these declarations and rules for every puzzle.
+% ============================================================
+
+tff(door_type, type, door: $tType).
+tff(result_type, type, result: $tType).
+
+tff(lead_to_decl, type, lead_to: (door * result) > $o).
+tff(say_decl, type, say: (door * $o) > $o).
+
+tff(door_1_decl, type, d1: door).
+tff(door_2_decl, type, d2: door).
+
+tff(treasure_decl, type, treasure: result).
+tff(tiger_decl, type, tiger: result).
+
+% Each door will lead to one thing: either a tiger or treasure.
+tff(either_treasure_or_tiger, axiom,
+    ! [D:door] : (lead_to(D,treasure) <=> ~lead_to(D,tiger))).
+
+%If Door 1 leads to treasure, its inscriptions are true, otherwise they are false.
+tff(door1_inscription, axiom,
+    ! [S:$o] : (say(d1,S) => (S <=> lead_to(d1,treasure)))
+).
+
+%If Door 2 leads to a tiger, its inscriptions are true, otherwise they are false.
+tff(door2_inscription, axiom,
+    ! [S:$o] :
+        (say(d2,S) => (S <=> lead_to(d2,tiger)))
+).
+
+% ============================================================
+% Puzzle instance 1
+% Door 1 says: Both rooms have treasure.
+% Door 2 says: The other room has treasure or this room has a tiger.
+% ============================================================
+tff(d1_say_s1, axiom,
+    say(d1,(lead_to(d1,treasure) & lead_to(d2,treasure)))).
+
+tff(d2_say_s2, axiom,
+    say(d2,(lead_to(d1,treasure) | lead_to(d2,tiger)))).
+
+% Question: First door leads to tiger? (yes)
+tff(d1_lead_to_tiger, conjecture, lead_to(d1,tiger)).

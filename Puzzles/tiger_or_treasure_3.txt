@@ -30,35 +30,6 @@ tff(door2_inscription, axiom,
         (say(d2,S) => (S <=> lead_to(d2,tiger)))
 ).
 
-
-% ============================================================
-% Puzzle instance 1
-% Door 1 says: Both rooms have treasure.
-% Door 2 says: The other room has treasure or this room has a tiger.
-% ============================================================
-tff(d1_say_s1, axiom,
-    say(d1,(lead_to(d1,treasure) & lead_to(d2,treasure)))).
-
-tff(d2_say_s2, axiom,
-    say(d2,(lead_to(d1,treasure) | lead_to(d2,tiger)))).
-
-% Question: First door leads to tiger? (yes)
-tff(d1_lead_to_tiger, conjecture, lead_to(d1,tiger)).
-
-% ============================================================
-% Puzzle instance 2
-% Door 1 says: Both rooms have treasure.
-% Door 2 says: The other room has treasure.
-% ============================================================
-tff(d1_say_s1, axiom,
-    say(d1,(lead_to(d1,treasure) & lead_to(d2,treasure)))).
-
-tff(d2_say_s2, axiom,
-    say(d2,lead_to(d1,treasure))).
-
-% Question: Second door leads to treasure? (yes)
-tff(d2_lead_to_treasure, conjecture, lead_to(d2,treasure)).
-
 % ============================================================
 % Puzzle instance 3
 % Door 1 says: Both rooms have treasure.

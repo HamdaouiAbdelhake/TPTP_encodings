@@ -1,0 +1,48 @@
+% ============================================================
+% Shared encoding for Knights and Knaves
+% Reuse these declarations and rules for every puzzle.
+% ============================================================
+
+tff(islander_type, type, islander: $tType).
+
+tff(isknave_decl, type, isknave: islander > $o).
+tff(isknight_decl, type, isknight: islander > $o).
+tff(say_decl, type, say: (islander * $o) > $o).
+
+% Every islander is exactly one of a knight or a knave.
+tff(either_knight_or_knave, axiom,
+    ! [I:islander] : (isknave(I) <=> ~isknight(I))).
+
+% Every statement made by a knave is false.
+tff(all_knaves_lie, axiom,
+    ! [I:islander, S:$o] :
+        ((isknave(I) & say(I,S)) => ~S)).
+
+% Every statement made by a knight is true.
+tff(all_knights_tell_truth, axiom,
+    ! [I:islander, S:$o] :
+        ((isknight(I) & say(I,S)) => S)).
+
+% ============================================================
+% Puzzle instance 1 (easy)
+% First islander: "The second islander is not my type."
+% Second islander: "The first islander is lying."
+% ============================================================
+
+tff(islander_1_decl, type, i1: islander).
+tff(islander_2_decl, type, i2: islander).
+
+% First islander: "The second islander is not my type."
+% If i1 is a knight, i2 is a knave.
+% If i1 is a knave, i2 is a knight.
+tff(i1_say_s1, axiom,
+    say(i1,
+        ((isknight(i1) => isknave(i2)) &
+         (isknave(i1) => isknight(i2))))).
+
+% Second islander: "The first islander is lying."
+tff(i2_say_s2, axiom,
+    say(i2,isknave(i1))).
+
+% Question: Is the second islander a knave?
+tff(i2_is_a_knave, conjecture, isknave(i2)).

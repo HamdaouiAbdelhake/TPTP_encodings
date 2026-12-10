@@ -25,7 +25,7 @@ tff(nocturnal_thought_rule, axiom,
         ((is_nocturnal(I) & thinks(I,S)) => (S <=> is_asleep(I)))).
 
 % ============================================================
-% Puzzle instance 1 - constructed example
+% Puzzle instance 1
 % ============================================================
 
 tff(islander_1_decl, type, i1: islander).
