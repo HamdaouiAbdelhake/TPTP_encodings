@@ -1,5 +1,6 @@
 % ============================================================
-% Shared encoding for Fickle Sentries
+% Fickle Sentries - Puzzle 38
+% https://dmackinnon1.github.io/fickleSentries/?id=38
 % ============================================================
 
 tff(guard_type, type, guard: $tType).
@@ -27,10 +28,6 @@ tff(guard_1_truth_rule, axiom,
     ! [S:$o] : (say(g1,S) => (S <=> $greater(treasure,gold)))).
 tff(guard_2_truth_rule, axiom,
     ! [S:$o] : (say(g2,S) => (S <=> $lesseq(treasure,gold)))).
-
-% ============================================================
-% Puzzle 38 (https://dmackinnon1.github.io/fickleSentries/?id=38)
-% ============================================================
 
 % Guard 1 says the treasure is worth more than copper.
 tff(g1_say_s1, axiom, say(g1,$greater(treasure,copper))).

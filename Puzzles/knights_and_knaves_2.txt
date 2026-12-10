@@ -1,6 +1,6 @@
 % ============================================================
-% Shared encoding for Knights and Knaves
-% Reuse these declarations and rules for every puzzle.
+% Knights and Knaves - Puzzle instance 2 (easy)
+% First islander: "The second islander is a knight or I am a knave."
 % ============================================================
 
 tff(islander_type, type, islander: $tType).
@@ -22,11 +22,6 @@ tff(all_knaves_lie, axiom,
 tff(all_knights_tell_truth, axiom,
     ! [I:islander, S:$o] :
         ((isknight(I) & say(I,S)) => S)).
-
-% ============================================================
-% Puzzle instance 2 (easy)
-% First islander: "The second islander is a knight or I am a knave."
-% ============================================================
 
 tff(islander_1_decl, type, i1: islander).
 tff(islander_2_decl, type, i2: islander).

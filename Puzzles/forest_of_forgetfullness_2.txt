@@ -1,6 +1,7 @@
 % ============================================================
-% Shared encoding for The Forest of Forgetfulness
-% Reuse these declarations and rules for every puzzle.
+% The Forest of Forgetfulness - Puzzle instance 2
+% The Lion says: Today is Saturday.
+% The Unicorn says: Lion will tell truths tomorrow.
 % ============================================================
 
 tff(animal_type, type, animal: $tType).
@@ -40,16 +41,10 @@ tff(unicorn_truth_rule, axiom,
         ((say(unicorn,S)) =>
             (~S <=> (is_thursday | is_friday | is_saturday)))).
 
-% ============================================================
-% Puzzle instance 2
-%The Lion says: Today is Saturday.
-%The Unicorn says: Lion will tell truths tomorrow.
-% ============================================================
 %The Lion says: Today is Saturday.
 tff(lion_say_s1, axiom,
     say(lion,
         (is_saturday))).
-
 
 %The Unicorn says: Lion will tell truths tomorrow.
 tff(unicorn_say_s2, axiom,

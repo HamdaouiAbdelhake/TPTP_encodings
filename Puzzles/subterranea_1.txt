@@ -1,6 +1,7 @@
 % ============================================================
-% Shared encoding for Subterranea: Day-Knights and Night-Knights
-% Reuse these declarations and rules for every puzzle.
+% Subterranea: Day-Knights and Night-Knights - Puzzle instance 1
+% The first inhabitant says: I am a day-knight, and it is night
+% The second inhabitant says: The other person is a day-knight, and it is day
 % ============================================================
 
 tff(knight_type, type, knight: $tType).
@@ -27,12 +28,6 @@ tff(night_knight_truth_rule, axiom,
 
 tff(knight_1_decl, type, k1: knight).
 tff(knight_2_decl, type, k2: knight).
-
-% ============================================================
-% Puzzle instance 1
-%The first inhabitant says: I am a day-knight, and it is night
-%The second inhabitant says: The other person is a day-knight, and it is day
-% ============================================================
 
 %The first inhabitant says: I am a day-knight, and it is night
 tff(k1_say_s1, axiom,

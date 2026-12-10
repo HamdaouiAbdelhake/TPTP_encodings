@@ -1,7 +1,7 @@
 % ============================================================
-% Shared encoding for The Case Files of Inspector Craig
+% The Case Files of Inspector Craig - Folder 1 (Case 1204)
 % https://dmackinnon1.github.io/inspectorCraig/
-% Run these declarations with one folder's axioms and conjecture at a time.
+% https://github.com/dmackinnon1/inspectorCraig#the-case-files-of-inspector-craig
 % ============================================================
 
 tff(suspect_type, type, suspect: $tType).
@@ -9,11 +9,6 @@ tff(guilty_decl, type, guilty: suspect > $o).
 tff(a_decl, type, a: suspect).
 tff(b_decl, type, b: suspect).
 tff(c_decl, type, c: suspect).
-
-% ============================================================
-% Folder 1 - Case 1204
-% https://github.com/dmackinnon1/inspectorCraig#the-case-files-of-inspector-craig
-% ============================================================
 
 % C was involved.
 tff(c_involved, axiom, guilty(c)).

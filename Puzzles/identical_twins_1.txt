@@ -1,6 +1,7 @@
 % ============================================================
-% Shared encoding for Identical Twins
-% Reuse these declarations and rules for every puzzle.
+% Identical Twins - Puzzle instance 1
+% The first brother says: My name is Tweedledee, and I have a black card.
+% The second brother says: My brother has a red card.
 % ============================================================
 
 tff(brother_type, type, brother: $tType).
@@ -33,18 +34,10 @@ tff(either_dum_or_dee, axiom,
 tff(brothers_have_different_names, axiom,
     (name_of(b1,tweedledee) <=> name_of(b2,tweedledum))).
 
-% ============================================================
-% Puzzle instance 1
-%The first brother says: My name is Tweedledee, and I have a black card.
-%The second brother says: My brother has a red card.
-% ============================================================
-
-
 % The first brother says: My name is Tweedledee, and I have a black card.
 tff(b1_say_s1, axiom,
     say(b1,
         (name_of(b1,tweedledee) & hold(b1, black)))).
-
 
 % The second brother says: My brother has a red card.
 tff(b2_say_s2, axiom, say(b2,hold(b1, red))).

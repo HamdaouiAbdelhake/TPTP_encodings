@@ -1,5 +1,5 @@
 % ============================================================
-% Shared encoding for The Isle of Dreams
+% The Isle of Dreams - Puzzle instance 1 (constructed example)
 % https://dmackinnon1.github.io/inspectorCraig/dreamers.html
 % ============================================================
 
@@ -23,10 +23,6 @@ tff(diurnal_thought_rule, axiom,
 tff(nocturnal_thought_rule, axiom,
     ! [I:islander, S:$o] :
         ((is_nocturnal(I) & thinks(I,S)) => (S <=> is_asleep(I)))).
-
-% ============================================================
-% Puzzle instance 1
-% ============================================================
 
 tff(islander_1_decl, type, i1: islander).
 tff(islander_2_decl, type, i2: islander).

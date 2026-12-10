@@ -1,7 +1,7 @@
 % ============================================================
-% Encoding for Portia I
-%
+% Portia I
 % ============================================================
+
 tff(casket_type, type, casket: $tType).
 tff(total_truth_count_type, type, total_truth_count: $int).
 

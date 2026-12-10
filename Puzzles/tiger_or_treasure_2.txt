@@ -1,6 +1,7 @@
 % ============================================================
-% Shared encoding for Tiger or Treasure?
-% Reuse these declarations and rules for every puzzle.
+% Tiger or Treasure? - Puzzle instance 2
+% Door 1 says: Both rooms have treasure.
+% Door 2 says: The other room has treasure.
 % ============================================================
 
 tff(door_type, type, door: $tType).
@@ -30,11 +31,6 @@ tff(door2_inscription, axiom,
         (say(d2,S) => (S <=> lead_to(d2,tiger)))
 ).
 
-% ============================================================
-% Puzzle instance 2
-% Door 1 says: Both rooms have treasure.
-% Door 2 says: The other room has treasure.
-% ============================================================
 tff(d1_say_s1, axiom,
     say(d1,(lead_to(d1,treasure) & lead_to(d2,treasure)))).
 
