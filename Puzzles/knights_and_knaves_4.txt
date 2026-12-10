@@ -66,5 +66,3 @@ tff(i2_say_s6, axiom,
 
 % Question: Is the first islander a knave? (yes)
 tff(i1_is_a_knave, conjecture, isknave(i1)).
-
-%TODO: is lying vs always lies fix
